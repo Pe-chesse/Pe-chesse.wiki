@@ -1,10 +1,10 @@
-# Peach-Market의 API Docs 입니다
+# Peach-Market의 API Docs 입니다 🍑
 
 ## API 명세
 
-## account
+## 1. Profile
 
-### 프로필 조회 API
+### 1.1 프로필 조회 API
 
 - **URL**: `GET /api/v1/account/profile/`
 - **Description**: 사용자의 프로필 정보를 조회하는 API입니다. 파라미터 없이 호출할 경우 본인의 프로필 정보가 반환됩니다. 다른 사용자의 프로필 정보를 조회하려면 `user` 파라미터에 해당 사용자의 닉네임을 전달합니다.
@@ -24,7 +24,7 @@
 - URL: `{{base_url}}/api/v1/account/profile/?user=목디스크투병중인사람`
 - Status Code: 200 OK (성공) / 404 Not Found (존재하지 않는 닉네임인 경우)
 
-### 프로필 수정 API
+### 1.2 프로필 수정 API
 
 - **URL**: `PUT /api/v1/account/profile/`
 - **Description**: 사용자의 프로필 정보를 수정하는 API입니다. 프로필의 닉네임, 설명, 이미지를 수정할 수 있습니다.
@@ -51,7 +51,9 @@
   - description: 반갑소 (변경할 설명)
   - image_key: image:bf7079ec2476b71cf66ca7eb0eebfc5d (변경할 이미지의 키)
 
-### 팔로우 정보 조회 API
+## 2. 팔로우
+
+### 2.1 팔로우 정보 조회 API
 
 - **URL**: `GET /api/v1/account/follow/<str:nickname>/`
 - **Description**: 사용자의 팔로잉 또는 팔로워 정보를 조회하는 API입니다. `f` 파라미터에 값을 주어 팔로잉 정보를 받아오거나, 값이 주어지지 않으면 팔로워 정보를 받아옵니다.
@@ -69,7 +71,7 @@
 - PARAMS:
   - f: true (팔로잉 정보)
 
-##### 팔로우 및 언팔로우 API
+### 2.2 팔로우 및 언팔로우 API
 
 - **URL**: `POST /api/v1/account/follow/<str:nickname>/`
 - **Description**: 해당 사용자를 팔로우하거나 팔로우를 취소하는 API입니다. 한 메소드로 팔로우와 언팔로우를 모두 처리할 수 있습니다.
@@ -94,7 +96,9 @@
 - AUTHORIZATION: Bearer Token (복숭아 마켓 컬렉션 Bearer Token)
 - Request Body: 없음
 
-##### 닉네임 사용 가능 여부 확인 API
+## 3. 사용자 닉네임
+
+### 3.1 닉네임 사용 가능 여부 확인 API
 
 - **URL**: `GET /api/v1/account/nickname/`
 - **Description**: 입력한 닉네임이 이미 사용 중인지 여부를 확인하는 API입니다.
@@ -118,7 +122,9 @@
 - Status Code: 204 No Content (사용 가능한 닉네임)
 - Response Body: 없음
 
-##### 사용자 검색 API
+## 4. 사용자 검색
+
+### 4.1 사용자 검색 API
 
 - **URL**: `GET /api/v1/account/search/`
 - **Description**: 입력한 닉네임 또는 사용자 정보를 검색하여 사용자 목록을 반환하는 API입니다.
@@ -142,9 +148,11 @@
 - Status Code: 204 No Content (검색 결과가 없는 경우)
 - Response Body: 없음
 
-## bucket
+## **bucket**
 
-##### 미디어 조회 API
+## 5. Media
+
+### 5.1 미디어 조회 API
 
 - **URL**: `GET /api/v1/bucket/media/`
 - **Description**: 이미지를 조회하기 위한 API로, 이미지의 `key` 값을 쿼리 파라미터로 제공하여 해당 이미지를 반환합니다.
@@ -169,7 +177,7 @@
 - Status Code: 404 Not Found (이미지가 존재하지 않는 경우)
 - Response Body: 이미지가 없음
 
-##### 미디어 업로드 API
+### 5.2 미디어 업로드 API
 
 - **URL**: `POST /api/v1/bucket/media/`
 - **Description**: 이미지를 업로드하기 위한 API로, 유저 프로필에 사용되는 이미지는 1개만, 포스트나 프로덕트 등에 사용되는 이미지는 여러 개 업로드할 수 있습니다.
@@ -203,9 +211,9 @@
 - Status Code: 400 Bad Request (이미지 업로드 실패)
 - Response Body: 업로드 실패에 대한 메시지 또는 에러 정보
 
-## chat
+## 6. Chat
 
-##### 채팅방 생성 API
+### 6.1 채팅방 생성 API
 
 - **URL**: `POST /api/v1/chat/create/`
 - **Description**: 채팅방을 생성하기 위한 API로, 사용자들 간의 채팅방을 만듭니다.
@@ -238,7 +246,7 @@
 - Status Code: 400 Bad Request (채팅방 생성 실패)
 - Response Body: 채팅방 생성 실패에 대한 메시지 또는 에러 정보
 
-##### 채팅 메시지 불러오기 API
+### 6.2 채팅 메시지 불러오기 API
 
 - **URL**: `POST /api/v1/chat/load/`
 - **Description**: 채팅방에서 메시지를 불러오기 위한 API로, 지정된 채팅방의 메시지를 가져옵니다.
@@ -276,9 +284,9 @@
 - Status Code: 204 No Content (더 이상 메시지 없음)
 - Response Body: 없음
 
-## post
+## 7. Post
 
-##### 게시글 목록 조회 API
+### 7.1 게시글 목록 조회 API
 
 - **URL**: `GET /api/v1/post/`
 - **Description**: 모든 게시글의 목록을 조회하는 API입니다.
@@ -293,7 +301,7 @@
 - Status Code: 200 OK (조회 성공)
 - Response Body: 조회된 게시글 목록에 대한 정보
 
-##### 게시글 작성 API
+### 7.2 게시글 작성 API
 
 - **URL**: `POST /api/v1/post/`
 - **Description**: 새로운 게시글을 작성하는 API입니다.
@@ -318,7 +326,7 @@
   - image_keys: "image_keys:iist"
 - Response Body: 작성된 게시글의 정보
 
-##### 게시글 좋아요 API
+### 7.3 게시글 좋아요 API
 
 - **URL**: `POST /api/v1/post/like/`
 - **Description**: 게시글에 좋아요를 추가하거나 제거하는 API입니다.
@@ -350,7 +358,7 @@
   - post: 2 (게시글의 ID)
 - Response Body: 없음
 
-##### 게시글 조회 API
+### 7.4 게시글 조회 API
 
 - **URL**: `GET /api/v1/post/<int:post_id>/`
 - **Description**: 특정 게시글의 상세 정보를 조회하는 API입니다.
@@ -386,7 +394,7 @@
   - like_length: 10
   - is_like: true (사용자가 게시글에 좋아요를 눌렀을 경우)
 
-##### 게시글 작성 API
+### 7.5 게시글 작성 API
 
 - **URL**: `POST /api/v1/post/<int:post_id>/`
 - **Description**: 특정 게시글에 대한 댓글을 작성하는 API입니다.
@@ -406,7 +414,7 @@
   - Status Code: 201 Created
   - Response Body: 없음 (빈 응답 바디)
 
-##### 게시글 수정 API
+### 7.6 게시글 수정 API
 
 - **URL**: `PUT /api/v1/post/<int:post_id>/`
 - **Description**: 특정 게시글을 수정하는 API입니다.
@@ -428,7 +436,7 @@
   - Status Code: 201 Created
   - Response Body: 없음 (빈 응답 바디)
 
-##### 게시글 삭제 API
+### 7.7 게시글 삭제 API
 
 - **URL**: `DELETE /api/v1/post/<int:post_id>/`
 - **Description**: 특정 게시글을 삭제하는 API입니다.
@@ -444,7 +452,25 @@
   - Status Code: 204 No Content
   - Response Body: 없음 (빈 응답 바디)
 
-##### 대댓글 작성 API
+### 7.8 게시물 검색 API
+
+- **URL**: `GET /api/v1/post/search/`
+- **Description**: 게시물을 검색하는 API입니다.
+- **Status Code**: 성공 시 200 OK
+- **Parameters**:
+  - `search_query` (str): 검색할 내용
+- **Query Parameter**:
+  - search_query: 검색할 내용 (str)
+- **Example Request**:
+  - URL: `{{base_url}}/api/v1/post/search/?search_query=목디스크`
+  - Method: GET
+  - Status Code: 200 OK
+  - Query Parameter:
+    - search_query: 목디스크 (검색할 내용)
+
+## 8. Comment
+
+### 8.1 대댓글 작성 API
 
 - **URL**: `POST /api/v1/post/comment/<int:comment_id>/`
 - **Description**: 특정 댓글에 대댓글을 작성하는 API입니다.
@@ -469,7 +495,7 @@
   - Status Code: 201 Created
   - Response Body: 없음 (빈 응답 바디)
 
-##### 댓글 수정 API
+### 8.2 댓글 수정 API
 
 - **URL**: `PUT /api/v1/post/comment/<int:comment_id>/`
 - **Description**: 특정 댓글을 수정하는 API입니다.
@@ -494,7 +520,7 @@
   - Status Code: 201 Created
   - Response Body: 없음 (빈 응답 바디)
 
-##### 댓글 삭제 API
+### 8.3 댓글 삭제 API
 
 - **URL**: `DELETE /api/v1/post/comment/<int:comment_id>/`
 - **Description**: 특정 댓글을 삭제하는 API입니다.
@@ -509,19 +535,3 @@
   - Status Code: 204 No Content
   - Headers:
     - Authorization: Bearer Token (복숭아 마켓 컬렉션에서 얻은 토큰)
-
-##### 게시물 검색 API
-
-- **URL**: `GET /api/v1/post/search/`
-- **Description**: 게시물을 검색하는 API입니다.
-- **Status Code**: 성공 시 200 OK
-- **Parameters**:
-  - `search_query` (str): 검색할 내용
-- **Query Parameter**:
-  - search_query: 검색할 내용 (str)
-- **Example Request**:
-  - URL: `{{base_url}}/api/v1/post/search/?search_query=목디스크`
-  - Method: GET
-  - Status Code: 200 OK
-  - Query Parameter:
-    - search_query: 목디스크 (검색할 내용)
